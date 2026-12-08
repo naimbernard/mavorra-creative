@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       <section>
         <h2>Introduction</h2>
         <p>
-          {siteConfig.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) respects your
+          {siteConfig.legalName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) respects your
           privacy and is committed to protecting the personal data you share
           with us. This policy explains what information we collect, how we
           use it, and the choices you have — whether you&rsquo;re contacting

@@ -151,7 +151,7 @@ export function Footer() {
             <span className="text-cream/80">In support of Palestine and all oppressed people.</span>{" "}
             We believe in human dignity, freedom, safety and the protection of civilian lives.
           </p>
-          <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</p>
         </div>
       </Container>
     </footer>

@@ -7,6 +7,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo/mavorra-logo-dark.png`,
     image: `${siteConfig.url}/og-image.png`,

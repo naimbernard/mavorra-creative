@@ -32,7 +32,7 @@ export default function TermsPage() {
         <h2>Use of this website</h2>
         <p>
           This website is provided for informational purposes to showcase
-          the work and services of {siteConfig.name}. You agree not to use
+          the work and services of {siteConfig.legalName}. You agree not to use
           the site in any way that could damage, disable, or impair it, or
           interfere with any other party&rsquo;s use of it.
         </p>
@@ -43,7 +43,7 @@ export default function TermsPage() {
         <p>
           All content on this site — including text, graphics, logos,
           images, and case study materials — is the property of{" "}
-          {siteConfig.name} or its clients and is protected by applicable
+          {siteConfig.legalName} or its clients and is protected by applicable
           intellectual property laws. Nothing on this site should be
           reproduced, distributed, or used commercially without prior
           written permission.
@@ -72,7 +72,7 @@ export default function TermsPage() {
       <section>
         <h2>Limitation of liability</h2>
         <p>
-          To the fullest extent permitted by law, {siteConfig.name} shall
+          To the fullest extent permitted by law, {siteConfig.legalName} shall
           not be liable for any indirect, incidental, or consequential
           damages arising from your use of this website.
         </p>
