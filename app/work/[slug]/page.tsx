@@ -21,7 +21,7 @@ export function generateMetadata({
   const project = getProjectBySlug(params.slug);
   if (!project) return {};
 
-  const title = project.seoTitle ?? `${project.name} — ${project.category} Case Study`;
+  const title = project.seoTitle ?? `${project.name}, ${project.category} Case Study`;
   const description = project.seoDescription ?? project.summary;
   const shareImage = project.heroImage ?? project.cover;
 
@@ -31,7 +31,7 @@ export function generateMetadata({
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.name} — ${siteConfig.name}`,
+      title: `${project.name}, ${siteConfig.name}`,
       description,
       url: `/work/${project.slug}`,
       images: [
@@ -45,7 +45,7 @@ export function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} — ${siteConfig.name}`,
+      title: `${project.name}, ${siteConfig.name}`,
       description,
       images: [shareImage.src],
     },
@@ -113,7 +113,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </p>
             <h1 className="max-w-3xl text-balance font-serif text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">
               <span className="sr-only">
-                {project.category} case study for {project.name}, {project.location} —{" "}
+                {project.category} case study for {project.name}, {project.location},{" "}
               </span>
               {project.name}
             </h1>

@@ -48,7 +48,7 @@ export function LoginForm({ next }: { next: string }) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
       {setup ? (
         <div className="rounded-md border border-gold/30 bg-gold/10 px-4 py-3 text-sm leading-relaxed text-cream/85">
-          Welcome, {setup.name}. This is your first sign-in — choose your password. It&rsquo;s set
+          Welcome, {setup.name}. This is your first sign-in, choose your password. It&rsquo;s set
           once and you&rsquo;ll use it every time from now on.
         </div>
       ) : null}

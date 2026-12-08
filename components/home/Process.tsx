@@ -12,7 +12,7 @@ const steps = [
     number: "01",
     title: "Discover",
     description:
-      "We start with your business, not a mood board — audience, competitors, goals, and the constraints that actually matter.",
+      "We start with your business, not a mood board, audience, competitors, goals, and the constraints that actually matter.",
   },
   {
     number: "02",
@@ -24,7 +24,7 @@ const steps = [
     number: "03",
     title: "Build",
     description:
-      "Production-grade execution — engineered front-ends, print-ready systems, and content built to hold up in the real world.",
+      "Production-grade execution, engineered front-ends, print-ready systems, and content built to hold up in the real world.",
   },
   {
     number: "04",

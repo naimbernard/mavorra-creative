@@ -29,7 +29,7 @@ export function CtaBand() {
           viewport={viewportOnce}
           className="mx-auto mt-7 max-w-lg text-balance text-base leading-relaxed text-cream/65 sm:text-lg"
         >
-          Tell us about your business and where you&rsquo;re trying to take it — we&rsquo;ll
+          Tell us about your business and where you&rsquo;re trying to take it, we&rsquo;ll
           follow up within one business day.
         </motion.p>
         <motion.div

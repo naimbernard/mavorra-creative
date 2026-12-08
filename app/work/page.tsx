@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { projects } from "@/data/projects";
 
-const workTitle = "Our Work — Branding & Web Design Case Studies";
+const workTitle = "Our Work, Branding & Web Design Case Studies";
 const workDescription =
   "Selected branding, web design, SEO and marketing case studies from Mavorra Creative, working with clients across the UK, Ghana, and the United States.";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: workDescription,
   alternates: { canonical: "/work" },
   openGraph: {
-    title: "Our Work — Mavorra Creative",
+    title: "Our Work, Mavorra Creative",
     description:
       "Selected branding, web design, SEO and marketing case studies from Mavorra Creative.",
     url: "/work",

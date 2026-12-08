@@ -41,8 +41,8 @@ export default function TermsPage() {
       <section>
         <h2>Intellectual property</h2>
         <p>
-          All content on this site — including text, graphics, logos,
-          images, and case study materials — is the property of{" "}
+          All content on this site, including text, graphics, logos,
+          images, and case study materials, is the property of{" "}
           {siteConfig.legalName} or its clients and is protected by applicable
           intellectual property laws. Nothing on this site should be
           reproduced, distributed, or used commercially without prior

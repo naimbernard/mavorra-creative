@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Branding, Web & SEO Agency | UK/Ghana/US`,
+    default: `${siteConfig.name}, Branding, Web & SEO Agency | UK/Ghana/US`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -38,20 +38,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Marketing, Branding & Web Design Agency`,
+    title: `${siteConfig.name}, Marketing, Branding & Web Design Agency`,
     description: siteConfig.description,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — Marketing agency serving the UK, Ghana & US`,
+        alt: `${siteConfig.name}, Marketing agency serving the UK, Ghana & US`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Marketing, Branding & Web Design Agency`,
+    title: `${siteConfig.name}, Marketing, Branding & Web Design Agency`,
     description: siteConfig.description,
     images: ["/og-image.png"],
   },

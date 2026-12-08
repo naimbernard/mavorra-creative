@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           {siteConfig.legalName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) respects your
           privacy and is committed to protecting the personal data you share
           with us. This policy explains what information we collect, how we
-          use it, and the choices you have — whether you&rsquo;re contacting
+          use it, and the choices you have, whether you&rsquo;re contacting
           us from the United Kingdom, Ghana, the United States, or elsewhere.
         </p>
       </section>
@@ -39,8 +39,8 @@ export default function PrivacyPage() {
           <li>Any information you send us directly via email or phone.</li>
         </ul>
         <p className="mt-3">
-          We also collect limited technical data automatically — such as
-          browser type, device type, and pages visited — via standard web
+          We also collect limited technical data automatically, such as
+          browser type, device type, and pages visited, via standard web
           analytics, to help us understand how the site is used.
         </p>
       </section>

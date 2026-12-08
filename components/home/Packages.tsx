@@ -15,7 +15,7 @@ export function Packages() {
         <SectionHeading
           eyebrow="Marketing Buffet"
           title="Affordable monthly marketing support."
-          description="Consistent content, clean design and visibility for small businesses — without overcomplicating the process. Pick the tier that matches your momentum."
+          description="Consistent content, clean design and visibility for small businesses, without overcomplicating the process. Pick the tier that matches your momentum."
         />
 
         <motion.div
