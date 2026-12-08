@@ -46,7 +46,7 @@ export const BOARDS: Record<BoardId, BoardMeta> = {
     id: "projects",
     title: "Project Management",
     eyebrow: "Team · Private",
-    description: "Client work, owners and deadlines — visible to the Mavorra team only.",
+    description: "Client work, owners and deadlines, visible to the Mavorra team only.",
     visibility: "private",
     path: "/team",
   },
@@ -74,7 +74,7 @@ export function defaultColumns(id: BoardId): Column[] {
           id: "welcome",
           title: "Welcome to the board",
           description:
-            "Add a card for each piece of client work. Drag cards between columns as they progress — or open a card and use “Move to” on a phone. Delete this card when you're ready.",
+            "Add a card for each piece of client work. Drag cards between columns as they progress, or open a card and use “Move to” on a phone. Delete this card when you're ready.",
           owner: "",
           due: "",
           priority: "medium",

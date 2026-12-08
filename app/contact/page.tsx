@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { siteConfig } from "@/data/site";
 
-const contactTitle = "Contact — Start a Project";
+const contactTitle = "Contact, Start a Project";
 const contactDescription =
   "Get in touch with Mavorra Creative to start a branding, website, campaign, SEO or marketing project. Serving clients across the UK, Ghana, and the United States.";
 

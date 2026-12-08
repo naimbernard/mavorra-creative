@@ -59,7 +59,7 @@ export const packages: Package[] = [
     period: "/month",
     audience: "For businesses that need regular content, brand polish and stronger strategic support.",
     description:
-      "Our most complete monthly package — regular content, brand polish and ongoing strategic support.",
+      "Our most complete monthly package, regular content, brand polish and ongoing strategic support.",
   },
   {
     id: "consultation",
@@ -68,9 +68,9 @@ export const packages: Package[] = [
     period: "",
     audience: "For businesses that want an expert deep dive before committing to a package or project.",
     description:
-      "A focused, one-on-one session to dig into your brand, market position and growth goals — you walk away with clear, actionable next steps.",
+      "A focused, one-on-one session to dig into your brand, market position and growth goals, you walk away with clear, actionable next steps.",
     projectType: "Consultation",
     inquiryMessage:
-      "I'm interested in booking a consultation — a deep dive into my business — tell me more.",
+      "I'm interested in booking a consultation, a deep dive into my business, tell me more.",
   },
 ];

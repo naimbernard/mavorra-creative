@@ -94,7 +94,7 @@ export function Header() {
         style={{ height: HEADER_HEIGHT }}
       >
         <div className="mx-auto flex h-full max-w-8xl items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Link href="/" className="relative z-10" aria-label="Mavorra Creative — home">
+          <Link href="/" className="relative z-10" aria-label="Mavorra Creative, home">
             <Image
               src={isDark ? "/logo/mavorra-logo-white.png" : "/logo/mavorra-logo-dark.png"}
               alt="Mavorra Creative"

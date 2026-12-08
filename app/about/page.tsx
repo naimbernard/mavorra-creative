@@ -7,7 +7,7 @@ import { StatsGrid } from "@/components/about/StatsGrid";
 import { ValuesGrid } from "@/components/about/ValuesGrid";
 import { siteConfig } from "@/data/site";
 
-const aboutTitle = "About Us — Marketing & Brand Strategy Agency";
+const aboutTitle = "About Us, Marketing & Brand Strategy Agency";
 const aboutDescription =
   "Mavorra Creative helps businesses look trusted, professional and ready to grow through branding, websites, campaign visuals, content, SEO and lead generation systems.";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Mavorra Creative",
     description:
-      "A marketing company built around brand image, visibility and lead generation — working across the UK, Ghana, and the United States.",
+      "A marketing company built around brand image, visibility and lead generation, working across the UK, Ghana, and the United States.",
     url: "/about",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: aboutTitle }],
   },
@@ -46,12 +46,12 @@ const values = [
   {
     title: "Built for attention and enquiries",
     description:
-      "Brand and content work only earns its keep if it turns attention into enquiries — that's the standard we hold it to.",
+      "Brand and content work only earns its keep if it turns attention into enquiries, that's the standard we hold it to.",
   },
   {
     title: "Premium or affordable, never generic",
     description:
-      "Choose bespoke à la carte marketing or a Marketing Buffet package — either way, it's built around your business, not a template.",
+      "Choose bespoke à la carte marketing or a Marketing Buffet package, either way, it's built around your business, not a template.",
   },
   {
     title: "Partners, not vendors",
@@ -115,7 +115,7 @@ export default function AboutPage() {
               {siteConfig.regionsTagline}
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-balance text-base leading-relaxed text-ink/65">
-              Three studios, one team — working across time zones so your
+              Three studios, one team, working across time zones so your
               project always has someone close to it.
             </p>
           </div>

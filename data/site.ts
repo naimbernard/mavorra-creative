@@ -14,7 +14,7 @@ export const siteConfig = {
   // production domain before deploying.
   url: "https://www.mavorracreative.com",
   description:
-    "Mavorra Creative is a marketing company that helps businesses look trusted, professional and ready to grow — through branding, websites, campaign visuals, content, SEO and lead generation systems.",
+    "Mavorra Creative is a marketing company that helps businesses look trusted, professional and ready to grow, through branding, websites, campaign visuals, content, SEO and lead generation systems.",
   email: "hello@mavorracreative.com",
   phone: "+44 7466 965911",
   whatsapp: "https://wa.me/447466965911",

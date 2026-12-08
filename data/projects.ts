@@ -82,9 +82,9 @@ export const projects: Project[] = [
     region: "Switzerland",
     topLabel: "SEO & MARKETING IMPROVEMENTS · BEVERAGE BRAND",
     category: "SEO & Marketing",
-    seoTitle: "Killian's Drink Soda — SEO & Marketing Case Study",
+    seoTitle: "Killian's Drink Soda, SEO & Marketing Case Study",
     seoDescription:
-      "SEO and marketing case study for Killian's Drink Soda, a sugar-free sparkling drink brand — sharper messaging, search visibility and social content direction.",
+      "SEO and marketing case study for Killian's Drink Soda, a sugar-free sparkling drink brand, sharper messaging, search visibility and social content direction.",
     services: [
       "SEO improvements",
       "Marketing strategy",
@@ -116,7 +116,7 @@ export const projects: Project[] = [
       },
       {
         src: "/work/killians-drink-soda/detail-2.jpg",
-        alt: "\"All on brand\" campaign ad — two women laughing over cans of Killian's Soda Zitron at an outdoor table",
+        alt: "\"All on brand\" campaign ad, two women laughing over cans of Killian's Soda Zitron at an outdoor table",
         width: 941,
         height: 1672,
       },
@@ -144,9 +144,9 @@ export const projects: Project[] = [
     region: "India",
     topLabel: "WEB DESIGN · SOCIAL MEDIA · CUSTOM CRM · LEAD GENERATION",
     category: "Web Design & Lead Systems",
-    seoTitle: "AB Realty — Web Design & Lead Systems Case Study",
+    seoTitle: "AB Realty, Web Design & Lead Systems Case Study",
     seoDescription:
-      "Web design, brand image and lead generation case study for AB Realty, a real estate business in Goa, India — custom CRM, social content, digital presence.",
+      "Web design, brand image and lead generation case study for AB Realty, a real estate business in Goa, India, custom CRM, social content, digital presence.",
     services: [
       "Web design",
       "Social media posts",
@@ -161,20 +161,20 @@ export const projects: Project[] = [
     summary:
       "A more professional digital presence and lead system for a modern real estate brand.",
     challenge:
-      "AB Realty needed a stronger digital presence that matched the quality of the properties and opportunities it represents. The business needed more than just a website — it needed a cleaner brand image, better social media presentation, a simple way to manage property requirements and a clearer system for generating and handling leads.",
+      "AB Realty needed a stronger digital presence that matched the quality of the properties and opportunities it represents. The business needed more than just a website, it needed a cleaner brand image, better social media presentation, a simple way to manage property requirements and a clearer system for generating and handling leads.",
     approach:
       "We developed a more professional digital direction for AB Realty across web design, social media content and lead generation. The work included improving the brand’s online image, creating property-focused marketing content, designing a stronger website experience and planning a custom CRM-style system to help manage enquiries, listings and buyer requirements more efficiently.",
     result:
       "Mavorra Creative helped AB Realty move towards a more professional, organised and lead-focused online presence, connecting brand image, website structure, social media content and enquiry management into one clearer business system.",
     cover: {
       src: "/work/ab-realty/cover.png",
-      alt: "AB Realty logo — an \"A/B\" monogram above the wordmark \"AB Realty, real estate agency\" on white",
+      alt: "AB Realty logo, an \"A/B\" monogram above the wordmark \"AB Realty, real estate agency\" on white",
       fit: "contain",
       bg: "bg-white",
     },
     heroImage: {
       src: "/work/ab-realty/hero.png",
-      alt: "AB Realty logo — an \"A/B\" monogram above the wordmark \"AB Realty, real estate agency\" on white",
+      alt: "AB Realty logo, an \"A/B\" monogram above the wordmark \"AB Realty, real estate agency\" on white",
       fit: "contain",
       bg: "bg-white",
       navTheme: "light",
@@ -204,7 +204,7 @@ export const projects: Project[] = [
     region: "United Kingdom",
     topLabel: "WEB DESIGN · SEO · MARKETING MATERIALS · HUMAN FACTORS CONSULTANCY",
     category: "Web Design & Marketing",
-    seoTitle: "Synergy Human Factors — Web Design & SEO Case Study | UK",
+    seoTitle: "Synergy Human Factors, Web Design & SEO Case Study | UK",
     seoDescription:
       "How Mavorra Creative redesigned the website, improved SEO and sharpened marketing for Synergy Human Factors, a human factors consultancy in Bristol, UK.",
     services: [
@@ -227,13 +227,13 @@ export const projects: Project[] = [
       "Mavorra Creative helped Synergy Human Factors present a more professional, credible online presence, with improved search visibility and marketing materials better suited to a specialist consultancy audience.",
     cover: {
       src: "/work/synergy-human-factors/cover.png",
-      alt: "Synergy Human Factors logo — a dotted circular mark beside the wordmark \"Synergy Human Factors\" on white",
+      alt: "Synergy Human Factors logo, a dotted circular mark beside the wordmark \"Synergy Human Factors\" on white",
       fit: "contain",
       bg: "bg-white",
     },
     heroImage: {
       src: "/work/synergy-human-factors/hero.png",
-      alt: "Synergy Human Factors logo — a dotted circular mark beside the wordmark \"Synergy Human Factors\" on white",
+      alt: "Synergy Human Factors logo, a dotted circular mark beside the wordmark \"Synergy Human Factors\" on white",
       fit: "contain",
       bg: "bg-white",
       navTheme: "light",
@@ -263,9 +263,9 @@ export const projects: Project[] = [
     region: "United States",
     topLabel: "BRAND DESIGN · PRINT MARKETING · FOOD & BEVERAGE",
     category: "Brand Design & Print Marketing",
-    seoTitle: "Chef It Up 2 Go — Brand & Print Design Case Study",
+    seoTitle: "Chef It Up 2 Go, Brand & Print Design Case Study",
     seoDescription:
-      "Premium brand design and a 1,000-piece print marketing run for Chef It Up 2 Go, a food brand in New Jersey — designed, produced and shipped ahead of schedule.",
+      "Premium brand design and a 1,000-piece print marketing run for Chef It Up 2 Go, a food brand in New Jersey, designed, produced and shipped ahead of schedule.",
     services: [
       "Brand design",
       "Print marketing",
@@ -275,24 +275,24 @@ export const projects: Project[] = [
     year: "2026",
     resultHeadline: "1,000 print pieces designed, produced and delivered three days ahead of schedule",
     highlight:
-      "Premium brand design and 1,000 print marketing pieces designed, produced and shipped to New Jersey — three days ahead of schedule.",
+      "Premium brand design and 1,000 print marketing pieces designed, produced and shipped to New Jersey, three days ahead of schedule.",
     summary:
       "Premium brand design and print marketing production for a food brand in New Jersey, delivered three days ahead of schedule.",
     challenge:
-      "Chef It Up 2 Go needed premium brand design that spoke directly to its audience, plus a large physical print marketing run — 1,000 pieces — designed, produced and shipped to their office in New Jersey against a firm deadline.",
+      "Chef It Up 2 Go needed premium brand design that spoke directly to its audience, plus a large physical print marketing run, 1,000 pieces, designed, produced and shipped to their office in New Jersey against a firm deadline.",
     approach:
       "We developed premium design work built around Chef It Up 2 Go's audience, then managed production and fulfillment for 1,000 physical print marketing pieces, coordinating design, print and shipping to meet a fixed delivery deadline.",
     result:
-      "Mavorra Creative delivered the full brand design and print run three days ahead of schedule, with 1,000 pieces produced, packed and shipped to Chef It Up 2 Go's New Jersey office — reflecting our commitment to deadlines and client satisfaction.",
+      "Mavorra Creative delivered the full brand design and print run three days ahead of schedule, with 1,000 pieces produced, packed and shipped to Chef It Up 2 Go's New Jersey office, reflecting our commitment to deadlines and client satisfaction.",
     cover: {
       src: "/work/chef-it-up-2-go/cover.jpg",
-      alt: "Chef It Up 2 Go print marketing flyer — \"Where little chefs cook up big fun!\" on a teal background",
+      alt: "Chef It Up 2 Go print marketing flyer, \"Where little chefs cook up big fun!\" on a teal background",
       fit: "contain",
       bg: "bg-[#4cb3b8]",
     },
     heroImage: {
       src: "/work/chef-it-up-2-go/hero.jpg",
-      alt: "Chef It Up 2 Go print marketing flyer — \"Where little chefs cook up big fun!\" on a teal background",
+      alt: "Chef It Up 2 Go print marketing flyer, \"Where little chefs cook up big fun!\" on a teal background",
       fit: "contain",
       bg: "bg-[#4cb3b8]",
       navTheme: "light",

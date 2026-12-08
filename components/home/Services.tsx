@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import { Container } from "@/components/ui/Container";
@@ -10,35 +10,6 @@ import { fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export function Services() {
   const [openId, setOpenId] = useState<string>(services[0]?.id ?? "");
-  const headerRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  // "Fishbowl" scroll: the service whose heading has scrolled past the focus
-  // line (45% down the screen) is the one open — one at a time, in order.
-  // Clicking or hovering still opens a service directly.
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const focusLine = window.innerHeight * 0.45;
-      let active = 0;
-      headerRefs.current.forEach((header, i) => {
-        if (header && header.getBoundingClientRect().top < focusLine) active = i;
-      });
-      const first = headerRefs.current[0]?.getBoundingClientRect();
-      const last = headerRefs.current[headerRefs.current.length - 1]?.getBoundingClientRect();
-      // Only steer while the list is on screen.
-      if (!first || !last || first.top > window.innerHeight || last.bottom < 0) return;
-      setOpenId(services[active].id);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
 
   return (
     <section data-header-theme="light" className="bg-cream py-24 sm:py-32">
@@ -56,7 +27,7 @@ export function Services() {
               Premium À La Carte Marketing
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/65">
-              Custom marketing services selected around your business need —
+              Custom marketing services selected around your business need,
               branding, websites, campaign visuals, content, videography, strategy and SEO.
             </p>
           </div>
@@ -79,7 +50,7 @@ export function Services() {
           viewport={viewportOnce}
           className="mt-14 border-t border-ink/10 sm:mt-20"
         >
-          {services.map((service, i) => {
+          {services.map((service) => {
             const isOpen = openId === service.id;
             return (
               <motion.div
@@ -88,9 +59,6 @@ export function Services() {
                 className="border-b border-ink/10"
               >
                 <button
-                  ref={(el) => {
-                    headerRefs.current[i] = el;
-                  }}
                   type="button"
                   onClick={() => setOpenId(isOpen ? "" : service.id)}
                   onMouseEnter={() => setOpenId(service.id)}

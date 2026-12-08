@@ -113,7 +113,7 @@ export function BoardView({
       if (res.status === 409 && data.board) {
         setBoard(data.board);
         setNotice(
-          `${data.board.updatedBy ?? "Someone"} just updated the board, so it's been refreshed. Your last change wasn't saved — please redo it.`
+          `${data.board.updatedBy ?? "Someone"} just updated the board, so it's been refreshed. Your last change wasn't saved, please redo it.`
         );
         setSaveState("error");
       } else if (res.ok && data.board) {
@@ -985,7 +985,7 @@ function CardDialog({
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-cream/10 pt-6 text-sm sm:grid-cols-4">
               <ReadOnly label="Status" value={columnTitle} />
               <ReadOnly label="Owner" value={card.owner || "Unassigned"} />
-              <ReadOnly label="Due" value={card.due ? formatDue(card.due) : "—"} />
+              <ReadOnly label="Due" value={card.due ? formatDue(card.due) : "Not set"} />
               <ReadOnly label="Priority" value={PRIORITY_LABEL[card.priority]} />
             </dl>
           </div>

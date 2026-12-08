@@ -118,7 +118,7 @@ export function Footer() {
               Stay in the loop
             </p>
             <p className="mb-4 text-sm text-cream/60">
-              Occasional notes on brand, design, and the work — no spam.
+              Occasional notes on brand, design, and the work, no spam.
             </p>
             <form onSubmit={handleSubmit} className="flex gap-2">
               <label htmlFor="footer-email" className="sr-only">
@@ -141,7 +141,7 @@ export function Footer() {
               </button>
             </form>
             {status === "success" ? (
-              <p className="mt-3 text-xs text-gold-light">Thanks — you&rsquo;re on the list.</p>
+              <p className="mt-3 text-xs text-gold-light">Thanks, you&rsquo;re on the list.</p>
             ) : null}
           </div>
         </motion.div>

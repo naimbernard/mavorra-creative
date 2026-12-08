@@ -19,7 +19,7 @@ export const services: Service[] = [
     number: "01",
     title: "Branding & Identity",
     description:
-      "Strategy-led brand identities — naming, logo systems, colour and type, brand guidelines — built to make a business look trusted and professional from the first impression.",
+      "Strategy-led brand identities, naming, logo systems, colour and type, brand guidelines, built to make a business look trusted and professional from the first impression.",
     capabilities: [
       "Brand strategy & positioning",
       "Naming & verbal identity",
@@ -32,7 +32,7 @@ export const services: Service[] = [
     number: "02",
     title: "Website Design",
     description:
-      "Fast, credible, conversion-focused websites built on modern frameworks — designed to earn trust in seconds and turn visitors into enquiries.",
+      "Fast, credible, conversion-focused websites built on modern frameworks, designed to earn trust in seconds and turn visitors into enquiries.",
     capabilities: [
       "Marketing & e-commerce websites",
       "Product & UI/UX design",
@@ -58,7 +58,7 @@ export const services: Service[] = [
     number: "04",
     title: "Social Media Content",
     description:
-      "Platform-native content and captions that build visibility and audience trust — from single posts to fully planned monthly calendars.",
+      "Platform-native content and captions that build visibility and audience trust, from single posts to fully planned monthly calendars.",
     capabilities: [
       "Post & story design",
       "Caption writing",
@@ -71,7 +71,7 @@ export const services: Service[] = [
     number: "05",
     title: "Professional Videography",
     description:
-      "Professionally shot and edited video — brand films, promotional content and social-ready clips that show the business at its best and hold attention.",
+      "Professionally shot and edited video, brand films, promotional content and social-ready clips that show the business at its best and hold attention.",
     capabilities: [
       "Brand & promotional films",
       "Social media video & reels",
@@ -84,7 +84,7 @@ export const services: Service[] = [
     number: "06",
     title: "Marketing Strategy",
     description:
-      "Clear, business-first marketing direction — positioning, messaging and campaign planning built around growth and customer attention, not trends.",
+      "Clear, business-first marketing direction, positioning, messaging and campaign planning built around growth and customer attention, not trends.",
     capabilities: [
       "Positioning & messaging",
       "Campaign planning",
@@ -97,7 +97,7 @@ export const services: Service[] = [
     number: "07",
     title: "SEO Improvements",
     description:
-      "Practical search and visibility improvements — content, structure and wording refined so the right customers can actually find the business.",
+      "Practical search and visibility improvements, content, structure and wording refined so the right customers can actually find the business.",
     capabilities: [
       "On-page SEO improvements",
       "Search-friendly content wording",
@@ -110,7 +110,7 @@ export const services: Service[] = [
     number: "08",
     title: "Paid Marketing",
     description:
-      "Performance-driven paid campaigns across search and social — built to turn ad spend into measurable leads and sales, not just impressions.",
+      "Performance-driven paid campaigns across search and social, built to turn ad spend into measurable leads and sales, not just impressions.",
     capabilities: [
       "Paid search (Google Ads)",
       "Paid social (Meta & Instagram)",
@@ -123,7 +123,7 @@ export const services: Service[] = [
     number: "09",
     title: "Lead Generation Systems",
     description:
-      "Enquiry-focused systems that turn visibility into leads — landing pages, forms and follow-up flows designed around how the business actually sells.",
+      "Enquiry-focused systems that turn visibility into leads, landing pages, forms and follow-up flows designed around how the business actually sells.",
     capabilities: [
       "Landing pages & offer pages",
       "Enquiry forms & funnels",
@@ -136,7 +136,7 @@ export const services: Service[] = [
     number: "10",
     title: "Custom CRM / Enquiry Systems",
     description:
-      "Simple, custom-built systems for managing enquiries, listings and customer requirements — built around the business, not a bolted-on plugin.",
+      "Simple, custom-built systems for managing enquiries, listings and customer requirements, built around the business, not a bolted-on plugin.",
     capabilities: [
       "Enquiry & lead management",
       "Custom dashboards",

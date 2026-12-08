@@ -11,7 +11,7 @@ const countries = [
   "United Kingdom",
   "Ghana",
   "United States",
-  "— Other —",
+  "Other countries",
   "Canada",
   "Nigeria",
   "South Africa",
@@ -19,10 +19,10 @@ const countries = [
 ];
 
 const budgets = [
-  "$0 – $1,000",
-  "$1,000 – $5,000",
-  "$5,000 – $15,000",
-  "$15,000 – $50,000",
+  "$0 to $1,000",
+  "$1,000 to $5,000",
+  "$5,000 to $15,000",
+  "$15,000 to $50,000",
   "$50,000+",
   "Not sure yet",
 ];
@@ -92,7 +92,7 @@ export function ContactForm() {
       >
         <p className="font-serif text-2xl text-ink sm:text-3xl">Message sent.</p>
         <p className="mt-3 text-balance text-ink/65">
-          Thanks for reaching out — we&rsquo;ll reply within one business day.
+          Thanks for reaching out, we&rsquo;ll reply within one business day.
         </p>
       </motion.div>
     );
@@ -143,7 +143,7 @@ export function ContactForm() {
               Select a country
             </option>
             {countries.map((c) => (
-              <option key={c} value={c} disabled={c.startsWith("—")}>
+              <option key={c} value={c} disabled={c === "Other countries"}>
                 {c}
               </option>
             ))}
@@ -200,7 +200,7 @@ export function ContactForm() {
           defaultValue={
             selectedPackage
               ? selectedPackage.inquiryMessage ??
-                `I'm interested in the ${selectedPackage.name} Marketing Buffet package — tell me more.`
+                `I'm interested in the ${selectedPackage.name} Marketing Buffet package, tell me more.`
               : undefined
           }
           className={`${inputClasses} resize-none`}

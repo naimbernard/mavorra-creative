@@ -53,12 +53,12 @@ export function Hero() {
           transition={{ duration: 1.2, delay: 0.5, ease: EASE_EDITORIAL }}
           className="mb-6 text-[11px] uppercase text-gold-light sm:text-xs"
         >
-          Marketing · Branding · Websites · SEO — London · Accra · New York
+          Marketing · Branding · Websites · SEO, London · Accra · New York
         </motion.p>
 
         <h1 className="max-w-4xl text-balance font-serif text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-7xl">
           <span className="sr-only">
-            Mavorra Creative — branding, web design and marketing agency serving the UK, Ghana
+            Mavorra Creative, branding, web design and marketing agency serving the UK, Ghana
             and the US.{" "}
           </span>
           <RevealText text="Built to be noticed. Designed to be remembered." delay={0.7} />
