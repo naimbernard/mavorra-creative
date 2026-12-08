@@ -115,6 +115,25 @@ git push -u origin main
 Add your domain under **Project Settings → Domains**, then update
 `siteConfig.url` in `data/site.ts` to match and redeploy.
 
+## Team area (`/team` and `/board`)
+
+- **`/team`** — private Project Management board. Only signed-in team members can open it.
+- **`/board`** — The Mavorra Board. Anyone can view it; only signed-in team members can edit.
+- **`/team/login`** — sign-in page. There is no sign-up: only the emails in `TEAM_EDITORS`
+  can sign in. The first time someone signs in they choose their password (entered twice);
+  from then on it's fixed and required. Until a person has signed in once, whoever enters
+  their email first sets the password, so each team member should sign in as soon as it's live.
+
+Setup in Vercel (Settings → Environment Variables, then redeploy):
+
+1. **Storage** — Storage → Create/Connect → Upstash → Redis (free tier is plenty). Connecting it
+   to the project sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+2. **`TEAM_EDITORS`** — `Marc <marc@…>, Magnus <magnus@…>, Naim <naim@…>`
+3. **`TEAM_SESSION_SECRET`** — a random string of 32+ characters (`openssl rand -base64 48`).
+
+To remove someone's access, take them out of `TEAM_EDITORS`; their session stops working at once.
+Locally the team area works without any of this, using an in-memory store.
+
 ## Project structure
 
 ```
