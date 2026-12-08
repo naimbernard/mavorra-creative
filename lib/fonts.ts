@@ -1,15 +1,23 @@
-import { Fraunces, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 
-export const fraunces = Fraunces({
-  subsets: ["latin"],
+// Self-hosted variable fonts (latin subset, from Fontsource — SIL OFL, see
+// app/fonts/*-OFL.txt). Bundled with the site rather than loaded through
+// next/font/google, so builds never depend on reaching Google Fonts.
+
+export const fraunces = localFont({
+  src: "../app/fonts/fraunces-latin-wght.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
-  weight: ["400", "500", "600"],
+  adjustFontFallback: "Times New Roman",
 });
 
-export const manrope = Manrope({
-  subsets: ["latin"],
+export const manrope = localFont({
+  src: "../app/fonts/manrope-latin-wght.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-manrope",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  adjustFontFallback: "Arial",
 });
