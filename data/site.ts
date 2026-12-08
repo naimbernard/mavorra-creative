@@ -36,4 +36,6 @@ export const navLinks = [
 export const footerLinks = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
+  { label: "Mavorra Board", href: "/board" },
+  { label: "Team login", href: "/team/login" },
 ];
