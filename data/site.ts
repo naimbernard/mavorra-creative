@@ -7,6 +7,8 @@
 export const siteConfig = {
   name: "Mavorra Creative",
   shortName: "Mavorra",
+  // Registered company name — used for copyright, legal pages and structured data.
+  legalName: "Mavorra Creative LTD",
   tagline: "Built to be noticed. Designed to be remembered.",
   // Used to build canonical URLs, sitemap, OG tags. Set this to your real
   // production domain before deploying.

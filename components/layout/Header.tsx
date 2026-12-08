@@ -18,6 +18,16 @@ export function Header() {
   // users never see a flash — this only avoids a hydration mismatch.
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
+  // Once the page scrolls, the header gets a frosted backdrop so page text
+  // passing underneath doesn't clash with the nav.
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -73,7 +83,14 @@ export function Header() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-0 z-50"
+        className={clsx(
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
+          scrolled && !menuOpen
+            ? isDark
+              ? "border-cream/10 bg-ink/70 backdrop-blur-xl backdrop-saturate-150"
+              : "border-ink/10 bg-cream/75 backdrop-blur-xl backdrop-saturate-150"
+            : "border-transparent bg-transparent"
+        )}
         style={{ height: HEADER_HEIGHT }}
       >
         <div className="mx-auto flex h-full max-w-8xl items-center justify-between px-5 sm:px-8 lg:px-12">
