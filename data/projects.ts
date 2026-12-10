@@ -11,7 +11,13 @@
 // /public/work/<slug>/ and keep the same filenames — no code changes needed.
 // ---------------------------------------------------------------------------
 
-export type Region = "United Kingdom" | "Ghana" | "United States" | "India" | "Switzerland";
+export type Region =
+  | "United Kingdom"
+  | "Ghana"
+  | "United States"
+  | "India"
+  | "Switzerland"
+  | "Qatar";
 
 export interface ProjectImage {
   src: string;
@@ -73,6 +79,48 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "furhub",
+    name: "FurHub",
+    client: "FurHub",
+    location: "Qatar",
+    website: "furhub.qa",
+    region: "Qatar",
+    topLabel: "CUSTOM APPLICATION · iOS · ANDROID · WEB · PET WELLNESS",
+    category: "Custom App Development",
+    seoTitle: "FurHub, Pet Wellness App for iOS, Android & Web | Qatar",
+    seoDescription:
+      "Mavorra Creative is building FurHub, Qatar's premium pet wellness membership, as a custom application for iOS, Android and the web. Launching soon.",
+    services: ["Custom application", "iOS app", "Android app", "Web application"],
+    year: "2026",
+    resultLabel: "Status",
+    resultHeadline: "In development, launching soon in Qatar",
+    highlight:
+      "A custom iOS, Android and web application for Qatar's premium pet wellness membership. Coming soon.",
+    summary:
+      "Building FurHub, Qatar's premium pet wellness membership, as one custom application across iOS, Android and the web.",
+    challenge:
+      "FurHub is Qatar's premium pet wellness membership. The vision is to bring everything a pet needs into one beautiful app, available wherever its members are: on iPhone, on Android and on the web.",
+    approach:
+      "Mavorra Creative is designing and building FurHub as a custom application across iOS, Android and the web. We can't say too much yet, but it's an exciting build for us and something the people of Qatar will love to indulge in.",
+    result:
+      "FurHub is in development. There's more to share closer to launch, so watch this space.",
+    cover: {
+      src: "/work/furhub/cover.jpg",
+      alt: "FurHub logo, the lowercase wordmark \"furhub.\" in cream on a deep burgundy background",
+      fit: "contain",
+      bg: "bg-[#510A1C]",
+    },
+    heroImage: {
+      src: "/work/furhub/cover.jpg",
+      alt: "FurHub logo, the lowercase wordmark \"furhub.\" in cream on a deep burgundy background",
+      fit: "contain",
+      bg: "bg-[#510A1C]",
+      navTheme: "dark",
+    },
+    gallery: [],
+    featured: true,
+  },
   {
     slug: "killians-drink-soda",
     name: "Killian’s Drink Soda",

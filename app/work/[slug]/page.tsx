@@ -183,6 +183,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </div>
           </Container>
 
+          {project.gallery.length > 0 && (
           <Container className="grid grid-cols-1 gap-6 pb-24 sm:grid-cols-2 sm:pb-32">
             {project.gallery.map((img) => {
               // Sized to each image's own aspect ratio (not a fixed crop box)
@@ -205,6 +206,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               );
             })}
           </Container>
+          )}
         </div>
 
         <section
