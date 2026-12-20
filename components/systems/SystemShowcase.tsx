@@ -387,37 +387,30 @@ function SystemDetails({ system }: { system: System }) {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-5% 0px" }}
-            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {modules.map((m, i) => (
               <motion.article
                 key={m.title}
                 variants={fadeUp}
-                className={clsx(
-                  "flex flex-col rounded-sm border border-ink/10 p-7 transition-colors duration-300 hover:border-gold/50",
-                  i === modules.length - 1 && modules.length % 2 === 1 && "sm:col-span-2",
-                  i === modules.length - 1 && modules.length % 3 === 1 && "lg:col-span-3",
-                  i === modules.length - 1 && modules.length % 3 !== 1 && "lg:col-span-1"
-                )}
+                className="flex min-h-[150px] flex-col justify-between gap-6 rounded-sm border border-ink/10 p-6 transition-colors duration-300 hover:border-gold/50 sm:p-7"
               >
                 <span className="font-serif text-sm text-gold-dark">{String(i + 1).padStart(2, "0")}</span>
-                <h4 className="mt-3 font-serif text-2xl leading-snug text-ink">{m.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-ink/55">{m.summary}</p>
-                <ul
-                  className={clsx(
-                    "mt-5 grid grid-cols-1 gap-2.5 border-t border-ink/10 pt-5",
-                    i === modules.length - 1 && modules.length % 2 === 1 && "sm:grid-cols-2 sm:gap-x-8"
-                  )}
-                >
-                  {m.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 text-sm leading-relaxed text-ink/80">
-                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-gold" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
+                <h4 className="font-serif text-2xl leading-snug text-ink">{m.title}</h4>
               </motion.article>
             ))}
+            <motion.button
+              type="button"
+              variants={fadeUp}
+              onClick={scrollToPlans}
+              className="group flex min-h-[150px] flex-col justify-between gap-6 rounded-sm bg-ink p-6 text-left text-cream transition-colors duration-300 hover:bg-ink/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+            >
+              <span className="text-xs uppercase font-tracking-wide text-gold-light">And much more</span>
+              <span className="font-serif text-2xl leading-snug">
+                See the full platform in a demo{" "}
+                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </span>
+            </motion.button>
           </motion.div>
         </div>
       ) : null}
