@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}, Branding, Web & SEO Agency | UK/Ghana/US`,
+    default: `${siteConfig.name}, Branding, Web & SEO Agency | UK/Ghana/US/GCC`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     "brand identity design",
     "marketing agency Ghana",
     "marketing agency Accra",
+    "marketing agency GCC",
+    "marketing agency Qatar",
+    "marketing agency Dubai",
     "social media content agency",
     "professional videography",
   ],
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name}, Marketing agency serving the UK, Ghana & US`,
+        alt: `${siteConfig.name}, Marketing agency serving the UK, Ghana, US & GCC`,
       },
     ],
   },

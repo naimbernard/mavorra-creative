@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Mavorra Creative",
     description:
-      "A marketing company built around brand image, visibility and lead generation, working across the UK, Ghana, and the United States.",
+      "A marketing company built around brand image, visibility and lead generation, working across the UK, Ghana, the United States and the GCC.",
     url: "/about",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: aboutTitle }],
   },
@@ -85,7 +85,7 @@ export default function AboutPage() {
           <p className="mt-8 max-w-xl text-balance text-base leading-relaxed text-cream/70 sm:text-lg">
             We&rsquo;re a small, senior team of strategists, designers, and
             engineers helping businesses across the United Kingdom, Ghana,
-            and the United States look trusted, professional, and ready to
+            the United States and the GCC look trusted, professional, and ready to
             grow.
           </p>
         </Container>
