@@ -5,7 +5,7 @@ import { systems } from "@/data/systems";
 
 const title = "Systems, Business Software Built by Mavorra";
 const description =
-  "Ready-made business systems developed by Mavorra Creative, including a property management system priced by team size. Choose your plan and enquire for a quote.";
+  "Ready-made business systems developed by Mavorra Creative, including a block and property management platform for UK managing agents, priced by team size. Choose your plan and enquire for a quote.";
 
 export const metadata: Metadata = {
   title,

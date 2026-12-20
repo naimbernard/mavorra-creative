@@ -93,7 +93,7 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
             initial="hidden"
             whileInView="show"
             viewport={viewportOnce}
-            className="lg:sticky lg:top-32 lg:self-start"
+            className="lg:self-start"
           >
             <p className="text-xs uppercase font-tracking-wide text-gold-dark">
               {String(index + 1).padStart(2, "0")} · {system.eyebrow}
@@ -110,7 +110,17 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
             <p className="mt-6 max-w-lg text-base leading-relaxed text-ink/65">
               {system.description}
             </p>
-            <ul className="mt-8 grid grid-cols-1 gap-3 border-t border-ink/10 pt-8 sm:grid-cols-2">
+            {system.featuresTitle ? (
+              <p className="mt-8 border-t border-ink/10 pt-8 text-sm font-semibold text-ink">
+                {system.featuresTitle}
+              </p>
+            ) : null}
+            <ul
+              className={clsx(
+                "grid grid-cols-1 gap-3 sm:grid-cols-2",
+                system.featuresTitle ? "mt-5" : "mt-8 border-t border-ink/10 pt-8"
+              )}
+            >
               {system.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm leading-relaxed text-ink/80">
                   <span
@@ -126,7 +136,10 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
           </motion.div>
 
           {/* Plans */}
-          <div className="rounded-sm bg-ink p-6 text-cream sm:p-10">
+          <div
+            id={`${system.slug}-plans`}
+            className="scroll-mt-28 self-start rounded-sm bg-ink p-6 text-cream sm:p-10"
+          >
             <p className="text-xs uppercase font-tracking-wide text-gold-light">Plans</p>
             <h3 className="mt-3 font-serif text-2xl leading-snug sm:text-3xl">
               Priced by the size of your team.
@@ -321,7 +334,184 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
           </AnimatePresence>
         </div>
       </Container>
+
+      <SystemDetails system={system} />
     </section>
+  );
+}
+
+function SystemDetails({ system }: { system: System }) {
+  const { stats, modules, audiences, pillars, cta } = system;
+  const scrollToPlans = () =>
+    document
+      .getElementById(`${system.slug}-plans`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  return (
+    <Container>
+      {stats?.length ? (
+        <motion.dl
+          variants={staggerContainer(0.08)}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-ink/10 bg-ink/10 sm:mt-24 lg:grid-cols-4"
+        >
+          {stats.map((s) => (
+            <motion.div key={s.label} variants={fadeUp} className="bg-cream p-6 sm:p-8">
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className="block font-serif text-5xl leading-none text-gold-dark sm:text-6xl">
+                  {s.value}
+                </span>
+                <span className="mt-4 block text-sm leading-relaxed text-ink/65">{s.label}</span>
+              </dd>
+            </motion.div>
+          ))}
+        </motion.dl>
+      ) : null}
+
+      {modules?.length ? (
+        <div className="mt-24 sm:mt-32">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce} className="max-w-3xl">
+            <p className="text-xs uppercase font-tracking-wide text-gold-dark">What it does</p>
+            <h3 className="mt-4 text-balance font-serif text-4xl leading-[1.08] text-ink sm:text-5xl">
+              Everything an agent runs, in one place.
+            </h3>
+            {system.modulesIntro ? (
+              <p className="mt-5 text-base leading-relaxed text-ink/65 sm:text-lg">{system.modulesIntro}</p>
+            ) : null}
+          </motion.div>
+          <motion.div
+            variants={staggerContainer(0.06)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-5% 0px" }}
+            className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {modules.map((m, i) => (
+              <motion.article
+                key={m.title}
+                variants={fadeUp}
+                className={clsx(
+                  "flex flex-col rounded-sm border border-ink/10 p-7 transition-colors duration-300 hover:border-gold/50",
+                  i === modules.length - 1 && modules.length % 2 === 1 && "sm:col-span-2",
+                  i === modules.length - 1 && modules.length % 3 === 1 && "lg:col-span-3",
+                  i === modules.length - 1 && modules.length % 3 !== 1 && "lg:col-span-1"
+                )}
+              >
+                <span className="font-serif text-sm text-gold-dark">{String(i + 1).padStart(2, "0")}</span>
+                <h4 className="mt-3 font-serif text-2xl leading-snug text-ink">{m.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-ink/55">{m.summary}</p>
+                <ul
+                  className={clsx(
+                    "mt-5 grid grid-cols-1 gap-2.5 border-t border-ink/10 pt-5",
+                    i === modules.length - 1 && modules.length % 2 === 1 && "sm:grid-cols-2 sm:gap-x-8"
+                  )}
+                >
+                  {m.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-sm leading-relaxed text-ink/80">
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-gold" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+          </motion.div>
+        </div>
+      ) : null}
+
+      {audiences?.length ? (
+        <div className="mt-24 sm:mt-32">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce} className="max-w-3xl">
+            <p className="text-xs uppercase font-tracking-wide text-gold-dark">Who uses it</p>
+            <h3 className="mt-4 text-balance font-serif text-4xl leading-[1.08] text-ink sm:text-5xl">
+              One system, the right view for everyone.
+            </h3>
+            {system.audiencesIntro ? (
+              <p className="mt-5 text-base leading-relaxed text-ink/65 sm:text-lg">{system.audiencesIntro}</p>
+            ) : null}
+          </motion.div>
+          <motion.div
+            variants={staggerContainer(0.08)}
+            initial="hidden"
+            whileInView="show"
+            viewport={viewportOnce}
+            className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3"
+          >
+            {audiences.map((a, i) => (
+              <motion.div
+                key={a.title}
+                variants={fadeUp}
+                className={clsx(
+                  "rounded-sm p-7 sm:p-8",
+                  i === 0 ? "bg-ink text-cream" : "border border-ink/10 bg-ink/[0.025] text-ink"
+                )}
+              >
+                <h4 className="font-serif text-2xl">{a.title}</h4>
+                <p className={clsx("mt-1 text-sm", i === 0 ? "text-gold-light" : "text-gold-dark")}>
+                  {a.subtitle}
+                </p>
+                <ul className="mt-6 flex flex-col gap-3">
+                  {a.points.map((pt) => (
+                    <li
+                      key={pt}
+                      className={clsx(
+                        "flex items-start gap-3 text-sm leading-relaxed",
+                        i === 0 ? "text-cream/80" : "text-ink/80"
+                      )}
+                    >
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full bg-gold" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      ) : null}
+
+      {pillars?.length ? (
+        <motion.div
+          variants={staggerContainer(0.08)}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-20 grid grid-cols-1 gap-8 sm:mt-24 sm:grid-cols-3"
+        >
+          {pillars.map((p) => (
+            <motion.div key={p.title} variants={fadeUp} className="border-t-2 border-gold pt-5">
+              <h4 className="font-serif text-xl text-ink">{p.title}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-ink/65">{p.text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      ) : null}
+
+      {cta ? (
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-20 flex flex-col items-start justify-between gap-8 rounded-sm bg-ink p-8 text-cream sm:mt-24 sm:p-12 lg:flex-row lg:items-center"
+        >
+          <div className="max-w-xl">
+            <h3 className="text-balance font-serif text-3xl leading-tight sm:text-4xl">{cta.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-cream/65 sm:text-base">{cta.text}</p>
+          </div>
+          <button
+            type="button"
+            onClick={scrollToPlans}
+            className="min-h-[44px] flex-none rounded-full bg-gold px-8 py-3.5 text-sm font-semibold tracking-wide text-ink transition-colors hover:bg-cream"
+          >
+            Book a demo
+          </button>
+        </motion.div>
+      ) : null}
+    </Container>
   );
 }
 
