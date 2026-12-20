@@ -8,6 +8,7 @@ const ITEMS = [
   "United Kingdom",
   "Ghana",
   "United States",
+  "GCC",
   "Marketing Strategy",
 ];
 

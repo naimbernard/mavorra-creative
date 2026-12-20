@@ -5,7 +5,7 @@ import { projects } from "@/data/projects";
 
 const workTitle = "Our Work, Branding & Web Design Case Studies";
 const workDescription =
-  "Selected branding, web design, SEO and marketing case studies from Mavorra Creative, working with clients across the UK, Ghana, and the United States.";
+  "Selected branding, web design, SEO and marketing case studies from Mavorra Creative, working with clients across the UK, Ghana, the United States and the GCC.";
 
 export const metadata: Metadata = {
   title: workTitle,
@@ -40,7 +40,7 @@ export default function WorkPage() {
           </h1>
           <p className="mt-6 max-w-xl text-balance text-base leading-relaxed text-ink/65 sm:text-lg">
             A cross-section of branding, web, and campaign work for clients
-            across the United Kingdom, Ghana, and the United States.
+            across the United Kingdom, Ghana, the United States and the GCC.
           </p>
         </header>
 

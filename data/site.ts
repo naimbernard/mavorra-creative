@@ -18,8 +18,8 @@ export const siteConfig = {
   email: "hello@mavorracreative.com",
   phone: "+44 7466 965911",
   whatsapp: "https://wa.me/447466965911",
-  regions: ["United Kingdom", "Ghana", "United States"] as const,
-  regionsTagline: "Serving clients across the UK, Ghana & the US",
+  regions: ["United Kingdom", "Ghana", "United States", "GCC"] as const,
+  regionsTagline: "Serving clients across the UK, Ghana, the US & the GCC",
   social: [
     { label: "Instagram", href: "https://instagram.com/mavorracreative" },
     { label: "LinkedIn", href: "https://linkedin.com/company/mavorracreative" },

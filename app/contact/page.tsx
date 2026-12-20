@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 
 const contactTitle = "Contact, Start a Project";
 const contactDescription =
-  "Get in touch with Mavorra Creative to start a branding, website, campaign, SEO or marketing project. Serving clients across the UK, Ghana, and the United States.";
+  "Get in touch with Mavorra Creative to start a branding, website, campaign, SEO or marketing project. Serving clients across the UK, Ghana, the United States and the GCC.";
 
 export const metadata: Metadata = {
   title: contactTitle,
@@ -40,7 +40,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-md text-balance text-base leading-relaxed text-ink/65 sm:text-lg">
             Tell us a little about what you&rsquo;re building. We work with
-            businesses across the UK, Ghana and the US, and reply to every
+            businesses across the UK, Ghana, the US and the GCC, and reply to every
             enquiry within one business day.
           </p>
 

@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           privacy and is committed to protecting the personal data you share
           with us. This policy explains what information we collect, how we
           use it, and the choices you have, whether you&rsquo;re contacting
-          us from the United Kingdom, Ghana, the United States, or elsewhere.
+          us from the United Kingdom, Ghana, the United States, the GCC, or elsewhere.
         </p>
       </section>
 
