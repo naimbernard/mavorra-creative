@@ -24,8 +24,13 @@ export class StoreNotConfiguredError extends Error {
 const restUrl = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const restToken = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
-const supabaseUrl = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL)?.replace(/\/+$/, "");
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
+// Accepts the project URL with or without a trailing "/rest/v1/" and
+// tolerates stray whitespace or quotes from copy and paste.
+const clean = (v?: string) => v?.trim().replace(/^["']|["']$/g, "").trim() || undefined;
+const supabaseUrl = clean(process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL)
+  ?.replace(/\/+$/, "")
+  .replace(/\/rest\/v1$/i, "");
+const supabaseKey = clean(process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY);
 
 const useRedis = Boolean(restUrl && restToken);
 const useSupabase = !useRedis && Boolean(supabaseUrl && supabaseKey);
