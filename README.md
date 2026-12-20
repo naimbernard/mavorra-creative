@@ -126,8 +126,12 @@ Add your domain under **Project Settings → Domains**, then update
 
 Setup in Vercel (Settings → Environment Variables, then redeploy):
 
-1. **Storage** — Storage → Create/Connect → Upstash → Redis (free tier is plenty). Connecting it
-   to the project sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+1. **Storage**, either:
+   - **Supabase**: in the Supabase SQL Editor, run [`supabase/team.sql`](supabase/team.sql) once.
+     Then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API;
+     a new `sb_secret_…` key also works). The Supabase Vercel integration sets both automatically.
+   - **Upstash**: Storage → Create/Connect → Upstash → Redis. Connecting it sets
+     `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
 2. **`TEAM_EDITORS`** — `Marc <marc@…>, Magnus <magnus@…>, Naim <naim@…>`
 3. **`TEAM_SESSION_SECRET`** — a random string of 32+ characters (`openssl rand -base64 48`).
 
