@@ -3,17 +3,20 @@ import "server-only";
 // ---------------------------------------------------------------------------
 // TEAM STORE
 // Tiny key/value layer for the team area (accounts, sessions' rate limits and
-// board data). In production it talks to Upstash Redis over its REST API —
-// add the Upstash integration to the Vercel project and it sets
-// KV_REST_API_URL / KV_REST_API_TOKEN automatically (the UPSTASH_REDIS_REST_*
-// names work too). Without those, local development falls back to an
-// in-memory store so the team pages still work end-to-end.
+// board data). In production it uses either:
+//   • Supabase: run supabase/team.sql once in the Supabase SQL Editor, then set
+//     SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY) in
+//     Vercel. The Supabase Vercel integration sets these automatically.
+//   • Upstash Redis: KV_REST_API_URL / KV_REST_API_TOKEN (or the
+//     UPSTASH_REDIS_REST_* names), set by the Upstash Vercel integration.
+// Without either, local development falls back to an in-memory store so the
+// team pages still work end-to-end.
 // ---------------------------------------------------------------------------
 
 export class StoreNotConfiguredError extends Error {
   constructor() {
     super(
-      "Team storage is not configured. Add the Upstash Redis integration to the Vercel project (KV_REST_API_URL and KV_REST_API_TOKEN)."
+      "Team storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (after running supabase/team.sql), or add the Upstash Redis integration (KV_REST_API_URL and KV_REST_API_TOKEN)."
     );
   }
 }
@@ -21,13 +24,47 @@ export class StoreNotConfiguredError extends Error {
 const restUrl = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const restToken = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
+const supabaseUrl = (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL)?.replace(/\/+$/, "");
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
+
+const useRedis = Boolean(restUrl && restToken);
+const useSupabase = !useRedis && Boolean(supabaseUrl && supabaseKey);
+
 const useMemory =
-  !restUrl || !restToken
+  !useRedis && !useSupabase
     ? process.env.NODE_ENV !== "production" || process.env.TEAM_STORE === "memory"
     : false;
 
 export function isStoreConfigured() {
-  return Boolean(restUrl && restToken) || useMemory;
+  return useRedis || useSupabase || useMemory;
+}
+
+/** Calls one of the team_kv_* functions created by supabase/team.sql. */
+async function supabase<T = unknown>(fn: string, args: Record<string, Primitive>): Promise<T> {
+  if (!supabaseUrl || !supabaseKey) throw new StoreNotConfiguredError();
+  const headers: Record<string, string> = {
+    apikey: supabaseKey,
+    "Content-Type": "application/json",
+  };
+  // Legacy service_role keys are JWTs and also go in Authorization; the newer
+  // sb_secret_ keys are sent in the apikey header only.
+  if (supabaseKey.startsWith("eyJ")) headers.Authorization = `Bearer ${supabaseKey}`;
+  const res = await fetch(`${supabaseUrl}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(args),
+    cache: "no-store",
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Supabase ${fn} failed: ${res.status} ${text.slice(0, 300)}`);
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+type SupabaseRow = { value: string; version: number };
+
+async function supabaseGet(key: string): Promise<SupabaseRow | null> {
+  const rows = await supabase<SupabaseRow[] | SupabaseRow | null>("team_kv_get", { p_key: key });
+  return Array.isArray(rows) ? rows[0] ?? null : rows;
 }
 
 type Primitive = string | number;
@@ -70,7 +107,11 @@ function assertConfigured() {
 
 export async function getJSON<T>(key: string): Promise<T | null> {
   assertConfigured();
-  const raw = useMemory ? memGet(key) : await redis<string | null>(["GET", key]);
+  const raw = useMemory
+    ? memGet(key)
+    : useSupabase
+      ? (await supabaseGet(key))?.value ?? null
+      : await redis<string | null>(["GET", key]);
   return raw ? (JSON.parse(raw) as T) : null;
 }
 
@@ -82,6 +123,9 @@ export async function setJSONIfAbsent(key: string, value: unknown): Promise<bool
     if (memGet(key) !== null) return false;
     memory.set(key, { value: raw });
     return true;
+  }
+  if (useSupabase) {
+    return (await supabase<boolean>("team_kv_set_if_absent", { p_key: key, p_value: raw })) === true;
   }
   return (await redis<string | null>(["SET", key, raw, "NX"])) === "OK";
 }
@@ -106,6 +150,15 @@ export async function setJSONIfVersion(
     memory.set(versionKey, { value: String(current + 1) });
     return true;
   }
+  if (useSupabase) {
+    return (
+      (await supabase<boolean>("team_kv_set_if_version", {
+        p_key: key,
+        p_expected: expectedVersion,
+        p_value: raw,
+      })) === true
+    );
+  }
   const script = `
     local current = tonumber(redis.call('GET', KEYS[2]) or '0')
     if current ~= tonumber(ARGV[1]) then return 0 end
@@ -117,6 +170,7 @@ export async function setJSONIfVersion(
 
 export async function getVersion(key: string): Promise<number> {
   assertConfigured();
+  if (useSupabase) return Number((await supabaseGet(key))?.version ?? 0);
   const versionKey = `${key}:version`;
   const raw = useMemory ? memGet(versionKey) : await redis<string | null>(["GET", versionKey]);
   return Number(raw ?? 0);
@@ -134,6 +188,9 @@ export async function hit(key: string, ttlSeconds: number): Promise<number> {
     });
     return count;
   }
+  if (useSupabase) {
+    return Number(await supabase<number>("team_kv_hit", { p_key: key, p_ttl: ttlSeconds }));
+  }
   const count = await redis<number>(["INCR", key]);
   if (count === 1) await redis(["EXPIRE", key, ttlSeconds]);
   return count;
@@ -142,5 +199,6 @@ export async function hit(key: string, ttlSeconds: number): Promise<number> {
 export async function del(key: string) {
   assertConfigured();
   if (useMemory) memory.delete(key);
+  else if (useSupabase) await supabase("team_kv_del", { p_key: key });
   else await redis(["DEL", key]);
 }
