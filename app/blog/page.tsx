@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 const title = "Blog, The Fortnight";
 const description =
-  "One useful, opinionated read every two weeks from Naim at Mavorra Creative, on marketing, websites and systems for businesses in the UK, Ghana, the US and the GCC.";
+  "One useful, opinionated read every two weeks from Mavorra Creative, on marketing, websites and systems for businesses in the UK, Ghana, the US and the GCC.";
 
 export const metadata: Metadata = {
   title,
@@ -46,7 +46,7 @@ export default function BlogPage() {
             The Fortnight.
           </h1>
           <p className="mt-6 max-w-xl text-balance text-base leading-relaxed text-ink/65 sm:text-lg">
-            One post every two weeks from Naim. What&rsquo;s coming next for your business, what
+            One post every two weeks. What&rsquo;s coming next for your business, what
             we&rsquo;d do about it, and no recycled advice.
           </p>
         </header>

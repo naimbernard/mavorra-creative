@@ -73,7 +73,7 @@ export function blogPostingJsonLd(post: Post) {
     image: `${siteConfig.url}/og-image.png`,
     datePublished: post.publishAt,
     dateModified: post.updatedAt ?? post.publishAt,
-    author: { "@type": "Person", name: blogAuthor, worksFor: { "@type": "Organization", name: siteConfig.name } },
+    author: { "@type": "Organization", name: blogAuthor, url: siteConfig.url },
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,

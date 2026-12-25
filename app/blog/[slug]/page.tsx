@@ -93,7 +93,8 @@ export default function BlogPostPage({ params }: Props) {
 
             {post.sources?.length ? (
               <div className="mt-14 border-t border-ink/10 pt-6 text-sm text-ink/65">
-                <h2 className="font-semibold text-ink">Sources</h2>
+                <h2 className="font-serif text-2xl text-ink">What our opinion is based on</h2>
+                <p className="mt-2">Read the originals and make up your own mind.</p>
                 <ul className="mt-3 flex flex-col gap-2">
                   {post.sources.map((s) => (
                     <li key={s.href}>

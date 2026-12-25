@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { blogAuthor, type PostBlock } from "@/data/posts";
+import type { PostBlock } from "@/data/posts";
 
 const linkClasses =
   "text-gold-dark underline underline-offset-4 transition-colors hover:text-gold";
@@ -83,7 +83,7 @@ export function PostBody({ blocks }: { blocks: PostBlock[] }) {
             return (
               <aside key={i} className="my-6 rounded-sm bg-ink p-8 text-cream sm:p-10">
                 <p className="text-xs uppercase font-tracking-wide text-gold-light">
-                  {blogAuthor.split(" ")[0]}&rsquo;s take
+                  Our take
                 </p>
                 <p className="mt-4 font-serif text-2xl leading-snug sm:text-3xl sm:leading-snug">
                   {block.text}
