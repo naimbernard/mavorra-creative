@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
+import { trackLead } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/data/site";
 import type { System, SystemTier } from "@/data/systems";
@@ -75,6 +76,7 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
         throw new Error(body.error || "Something went wrong. Please try again.");
       }
       setStatus("success");
+      trackLead({ form: "systems", system: system.slug, tier: tier.id });
       form.reset();
       setEmployees("");
     } catch (err) {

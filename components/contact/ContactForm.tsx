@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
+import { trackLead } from "@/lib/analytics";
 import { siteConfig } from "@/data/site";
 import { packages } from "@/data/packages";
 import { fadeUp, viewportOnce } from "@/lib/motion";
@@ -80,6 +81,7 @@ export function ContactForm() {
       }
 
       setStatus("success");
+      trackLead({ form: "contact" });
       form.reset();
     } catch (err) {
       setStatus("error");
