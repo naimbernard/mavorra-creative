@@ -30,12 +30,12 @@ export function Hero() {
       </div>
       <div aria-hidden="true" className="grain-overlay animate-grain" />
 
-      <div className="relative mx-auto flex w-full max-w-8xl flex-col items-center px-5 pb-24 pt-32 text-center sm:px-8 lg:px-12">
+      <div className="relative mx-auto flex w-full max-w-8xl flex-col items-center px-5 pb-36 pt-32 text-center sm:px-8 lg:px-12 lg:pb-32 lg:pt-24">
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, ease: EASE_EDITORIAL }}
-          className="mb-10"
+          className="mb-10 lg:mb-4"
         >
           <Image
             src="/logo/mavorra-logo-white.png"
@@ -51,15 +51,21 @@ export function Hero() {
           initial={{ opacity: 0, letterSpacing: "0.02em" }}
           animate={{ opacity: 1, letterSpacing: "0.32em" }}
           transition={{ duration: 1.2, delay: 0.5, ease: EASE_EDITORIAL }}
-          className="mb-6 text-[11px] uppercase text-gold-light sm:text-xs"
+          className="mb-6 text-[11px] lg:mb-5 uppercase text-gold-light sm:text-xs"
         >
-          Marketing · Branding · Websites · SEO, London · Accra · New York · GCC
+          <span className="block text-balance lg:inline">
+            Marketing · Branding · Websites · SEO · Systems
+          </span>
+          <span className="hidden lg:inline">, </span>
+          <span className="mt-1.5 block text-balance lg:mt-0 lg:inline">
+            London · Accra · New York · GCC
+          </span>
         </motion.p>
 
         <h1 className="max-w-4xl text-balance font-serif text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-7xl">
           <span className="sr-only">
-            Mavorra Creative, branding, web design and marketing agency serving the UK, Ghana,
-            the US and the GCC.{" "}
+            Mavorra Creative, branding, web design, marketing and software systems agency serving
+            the UK, Ghana, the US and the GCC.{" "}
           </span>
           <RevealText text="Built to be noticed. Designed to be remembered." delay={0.7} />
         </h1>
@@ -68,21 +74,24 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5, ease: EASE_EDITORIAL }}
-          className="mt-7 max-w-xl text-balance text-base leading-relaxed text-cream/70 sm:text-lg"
+          className="mt-7 max-w-xl lg:mt-6 text-balance text-base leading-relaxed text-cream/70 sm:text-lg"
         >
-          Premium marketing, websites, campaign visuals and content systems
-          for businesses that want to look trusted, professional and ready to
-          grow.
+          Premium marketing and websites to win you more business, and custom
+          software systems to run it. For companies that want to look trusted,
+          work smarter and grow.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.7, ease: EASE_EDITORIAL }}
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+          className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:mt-8"
         >
           <Button href="/contact" variant="solid" tone="onDark">
             Start a project
+          </Button>
+          <Button href="/systems" variant="outline" tone="onDark">
+            Explore our systems
           </Button>
           <Button href="/#packages" variant="ghost" tone="onDark">
             View packages →
