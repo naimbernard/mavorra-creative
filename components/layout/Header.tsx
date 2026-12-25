@@ -105,7 +105,7 @@ export function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-5 md:flex lg:gap-9" aria-label="Primary">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
