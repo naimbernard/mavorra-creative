@@ -106,16 +106,16 @@ export const projects: Project[] = [
     result:
       "FurHub is in development. There's more to share closer to launch, so watch this space.",
     cover: {
-      src: "/work/furhub/cover.jpg",
-      alt: "FurHub logo, the lowercase wordmark \"furhub.\" in cream on a deep burgundy background",
+      src: "/work/furhub/logo-paw.png",
+      alt: "FurHub logo, the lowercase wordmark \"furhub\" with a paw print, in cream on a deep burgundy background",
       fit: "contain",
-      bg: "bg-[#510A1C]",
+      bg: "bg-[#51091C]",
     },
     heroImage: {
-      src: "/work/furhub/cover.jpg",
-      alt: "FurHub logo, the lowercase wordmark \"furhub.\" in cream on a deep burgundy background",
+      src: "/work/furhub/logo-paw.png",
+      alt: "FurHub logo, the lowercase wordmark \"furhub\" with a paw print, in cream on a deep burgundy background",
       fit: "contain",
-      bg: "bg-[#510A1C]",
+      bg: "bg-[#51091C]",
       navTheme: "dark",
     },
     gallery: [],
