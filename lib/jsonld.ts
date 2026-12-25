@@ -1,6 +1,7 @@
 import { siteConfig } from "@/data/site";
 import { services } from "@/data/services";
 import type { Project } from "@/data/projects";
+import { blogAuthor, type Post } from "@/data/posts";
 
 export function organizationJsonLd() {
   return {
@@ -56,6 +57,27 @@ export function creativeWorkJsonLd(project: Project) {
     areaServed: {
       "@type": "Country",
       name: project.region,
+    },
+  };
+}
+
+export function blogPostingJsonLd(post: Post) {
+  const url = `${siteConfig.url}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${siteConfig.url}/og-image.png`,
+    datePublished: post.publishAt,
+    dateModified: post.updatedAt ?? post.publishAt,
+    author: { "@type": "Person", name: blogAuthor, worksFor: { "@type": "Organization", name: siteConfig.name } },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/logo/mavorra-logo-dark.png` },
     },
   };
 }
