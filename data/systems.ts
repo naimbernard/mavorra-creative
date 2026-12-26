@@ -58,7 +58,7 @@ export interface System {
 export const systems: System[] = [
   {
     slug: "property-management",
-    name: "Property Management Platform",
+    name: "OneBlock by Mavorra",
     eyebrow: "Block and property management",
     tagline: "Every building, every pound, every job. One platform.",
     description:
