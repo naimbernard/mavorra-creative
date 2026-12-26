@@ -228,8 +228,8 @@ export function SystemShowcase({ system, index }: { system: System; index: numbe
                     <div className="py-6 text-center sm:py-10">
                       <p className="font-serif text-2xl text-ink sm:text-3xl">Enquiry sent.</p>
                       <p className="mx-auto mt-3 max-w-md text-balance text-ink/65">
-                        Thanks for your interest in our {system.name}. We&rsquo;ll get back to
-                        you with a quote within one business day.
+                        Thanks for your interest in {system.name}. We&rsquo;ll get back to you
+                        with a quote within one business day.
                       </p>
                     </div>
                   ) : (

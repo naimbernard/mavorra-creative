@@ -225,7 +225,7 @@ export const posts: Post[] = [
       { type: "h2", text: "The Mavorra standard" },
       {
         type: "p",
-        text: "We build software for people who manage property, and our [property management platform](/systems) brings the work of four separate systems into one. Each building has a single place for its works, accounts, compliance and people, and every change is recorded with the time it was made. We think that is how a well run firm should operate, whatever the law requires.",
+        text: "We build software for people who manage property. [OneBlock by Mavorra](/systems), our property management platform, brings the work of four separate systems into one. Each building has a single place for its works, accounts, compliance and people, and every change is recorded with the time it was made. We think that is how a well run firm should operate, whatever the law requires.",
       },
       {
         type: "p",

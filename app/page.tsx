@@ -1,6 +1,7 @@
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { Services } from "@/components/home/Services";
+import { Systems } from "@/components/home/Systems";
 import { Packages } from "@/components/home/Packages";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Process } from "@/components/home/Process";
@@ -18,6 +19,7 @@ export default function Home() {
       <Hero />
       <Marquee />
       <Services />
+      <Systems />
       <FeaturedWork />
       <Packages />
       <Process />
