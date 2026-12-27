@@ -74,7 +74,6 @@ export const systems: System[] = [
     ],
     stats: [
       { value: "1", label: "platform instead of four separate systems" },
-      { value: "386", label: "automatic security and accuracy checks on every release" },
       { value: "24/7", label: "live updates and phone alerts, even with the app closed" },
     ],
     modulesIntro:

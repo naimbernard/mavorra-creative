@@ -359,8 +359,12 @@ function SystemDetails({ system }: { system: System }) {
           viewport={viewportOnce}
           className={clsx(
             "mt-20 grid gap-px overflow-hidden rounded-sm border border-ink/10 bg-ink/10 sm:mt-24",
-            // Avoid an empty cell when the boxes come in threes.
-            stats.length % 3 === 0 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"
+            // Match the columns to the number of boxes so no cell is left empty.
+            stats.length % 3 === 0
+              ? "grid-cols-1 sm:grid-cols-3"
+              : stats.length === 2
+                ? "grid-cols-2"
+                : "grid-cols-2 lg:grid-cols-4"
           )}
         >
           {stats.map((s) => (
